@@ -2215,7 +2215,7 @@ function drawQR(x,px,py,cell){
 }
 function makeCardCanvas(){
   if(!result)return;
-  var t=L(),ui=t.ui,r=result,s=S(),W=1080,H=1440,M=84,heroH=664;
+  var t=L(),ui=t.ui,r=result,s=S(),W=1080,H=1920,M=84,heroH=820;
   var c=document.createElement("canvas");c.width=W;c.height=H;
   var x=c.getContext("2d");
   var serif='"Cormorant Garamond","Noto Serif SC","Songti SC","STSong",Georgia,serif';
@@ -2271,23 +2271,23 @@ function makeCardCanvas(){
   }
   x.textAlign="center";x.fillStyle=goldLt;
   fit(spaced(ui[32]),"700",29,sans,W-360);
-  x.fillText(spaced(ui[32]),W/2,256);
+  x.fillText(spaced(ui[32]),W/2,320);
 
   var numStr=(hideWealth?[r.nums[0],r.nums[1],"•",r.nums[3]]:r.nums).join("\u2009");
   x.fillStyle=ivory;
-  fit(numStr,"400",236,display,W-190);
-  x.fillText(numStr,W/2,482);
+  fit(numStr,"400",260,display,W-190);
+  x.fillText(numStr,W/2,580);
 
-  fit(r.family,"700",50,serif,W-220);
-  x.fillText(r.family,W/2,560);
+  fit(r.family,"700",54,serif,W-220);
+  x.fillText(r.family,W/2,680);
   x.fillStyle="rgba(252,248,240,.78)";
-  fit(spaced(r.familyEn.toUpperCase()),"600",23,sans,W-260);
-  x.fillText(spaced(r.familyEn.toUpperCase()),W/2,608);
+  fit(spaced(r.familyEn.toUpperCase()),"600",24,sans,W-260);
+  x.fillText(spaced(r.familyEn.toUpperCase()),W/2,736);
 
   /* Four dimensions: digit, name, one-line reading, percentage, and a
      hairline that fills to the percentage. One row per digit. */
-  var rowH=126,rowsTop=heroH;
-  var vSize=32,blocks=null;
+  var rowH=178,rowsTop=heroH;
+  var vSize=36,blocks=null;
   while(vSize>=22){
     x.font="400 "+vSize+"px "+sans;
     blocks=r.nums.map(function(n,d){
@@ -2301,16 +2301,16 @@ function makeCardCanvas(){
   var lineH=Math.round(vSize*1.45);
   r.nums.forEach(function(n,d){
     var y=rowsTop+d*rowH;
-    x.textAlign="left";x.fillStyle=dimColors[d];x.font="400 74px "+display;
-    x.fillText(hideWealth&&d===2?"•":String(n),M,y+66);
+    x.textAlign="left";x.fillStyle=dimColors[d];x.font="400 88px "+display;
+    x.fillText(hideWealth&&d===2?"•":String(n),M,y+92);
     x.fillStyle=ink;
-    fit(t.dims[d],"700",27,sans,150);
-    x.fillText(t.dims[d],M+2,y+104);
+    fit(t.dims[d],"700",30,sans,150);
+    x.fillText(t.dims[d],M+2,y+138);
     x.fillStyle="#463840";x.font="400 "+vSize+"px "+sans;
     var lines=blocks[d],startY=y+(rowH-14)/2-((lines.length-1)*lineH)/2+vSize*0.36;
     lines.forEach(function(line,i){x.fillText(line,262,startY+i*lineH);});
-    x.textAlign="right";x.fillStyle=dimColors[d];x.font="400 54px "+display;
-    x.fillText(hideWealth&&d===2?"••%":r.pcts[d]+"%",W-M,y+78);
+    x.textAlign="right";x.fillStyle=dimColors[d];x.font="400 62px "+display;
+    x.fillText(hideWealth&&d===2?"••%":r.pcts[d]+"%",W-M,y+104);
     x.fillStyle="#e9dacb";roundRect(x,M,y+rowH-3,W-M*2,3,1.5);x.fill();
     if(!(hideWealth&&d===2)){x.fillStyle=dimColors[d];roundRect(x,M,y+rowH-3,Math.max(10,(W-M*2)*r.pcts[d]/100),3,1.5);x.fill();}
   });

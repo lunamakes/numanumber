@@ -752,6 +752,7 @@
         <button class="yn-btn no" id="btn-no" type="button" role="radio" aria-checked="false"><span class="zh" id="b-no"></span><span class="en">NO</span></button>
       </div>
     </div>
+    <div style="text-align:center;margin-top:18px"><button id="btn-prev" type="button" style="background:none;border:1px solid var(--line,#ddd);border-radius:999px;padding:10px 26px;font-size:15px;cursor:pointer;color:inherit">← 上一题</button></div>
     <p class="quiz-hint" id="quiz-hint"></p>
   </div>
 
@@ -2033,6 +2034,8 @@ function renderQ(){
   $("q-text").textContent=L().q[q.idx];
   var qCard=$("q-card");qCard.classList.remove("q-in");void qCard.offsetWidth;qCard.classList.add("q-in");
   $("btn-back").disabled=cur===0;
+  var pv=$("btn-prev");pv.disabled=cur===0;pv.style.opacity=cur===0?"0.35":"1";
+  pv.textContent=isZh()?"← 上一题":(lang==="en"?"← Previous question":"←");
   markSel(answers[cur]);
 }
 function markSel(val){
@@ -2367,6 +2370,7 @@ $("btn-yes").addEventListener("click",function(){pick(1);});
 $("btn-mid").addEventListener("click",function(){pick(0.5);});
 $("btn-no").addEventListener("click",function(){pick(0);});
 $("btn-back").addEventListener("click",function(){if(busy||cur===0)return;cur--;renderQ();});
+$("btn-prev").addEventListener("click",function(){if(busy||cur===0)return;cur--;renderQ();});
 $("btn-share").addEventListener("click",shareResult);
 $("btn-share-2").addEventListener("click",shareResult);
 $("btn-copy").addEventListener("click",copyShareText);

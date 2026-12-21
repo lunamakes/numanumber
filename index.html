@@ -214,7 +214,6 @@
   .pct-2 .pct-fill{background:linear-gradient(90deg,var(--d2),var(--rose))}
   .pct-3 .pct-fill{background:linear-gradient(90deg,var(--d3),var(--rose))}
   .card .card-foot{margin-top:26px;font-family:var(--serif);font-style:italic;font-size:17px;letter-spacing:.14em;color:var(--card-muted)}
-  .shot-hint{text-align:center;color:var(--muted);font-size:13px;margin:18px 0 0;letter-spacing:.06em}
   .story{white-space:pre-line;font-family:var(--serif);font-size:clamp(23px,4.8vw,30px);line-height:1.65;text-align:center;margin:0 auto;padding:54px 12px 48px;max-width:26em;font-weight:600}
   .story::before{content:"☾ ✦";display:block;color:var(--gold);font-size:15px;letter-spacing:.4em;text-indent:.4em;margin-bottom:24px}
 
@@ -607,6 +606,14 @@
   .sample-banner{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center;background:linear-gradient(120deg,var(--d3s),var(--gold-soft));border:1px solid var(--line);border-radius:22px;padding:18px 24px;margin-top:26px;font-size:15px;line-height:1.7}
   .sample-banner button{border:0;background:var(--cta-grad);color:#fff8f0;border-radius:999px;padding:13px 24px;min-height:50px;font-weight:700;font-size:15px}
   .clear-saved{display:block;margin:18px auto 0;background:none;border:0;color:var(--muted);font-size:13.5px;text-decoration:underline;text-underline-offset:4px;padding:10px 16px;min-height:44px}
+  /* ---- share poster (generated image with QR) ---- */
+  .poster-box{margin-top:38px;text-align:center}
+  .poster-box h2{font-family:var(--serif);font-size:clamp(25px,5vw,32px);font-weight:700;margin:0}
+  .poster-box h2::before{content:"✦";display:block;color:var(--gold);font-size:14px;margin-bottom:10px}
+  .poster-box .poster-hint{color:var(--muted);font-size:15px;line-height:1.85;margin:12px auto 0;max-width:30em}
+  .poster-img{display:block;width:min(520px,100%);height:auto;margin:24px auto 0;border-radius:26px;border:1px solid var(--line);
+    box-shadow:0 28px 64px rgba(143,66,86,.22);background:#fffaf2;-webkit-touch-callout:default}
+  .poster-box .sharebar{margin-top:24px}
   .price-card li{font-size:14.5px;line-height:1.75}
   @media (max-width:900px){
     .six-grid{grid-template-columns:1fr 1fr}
@@ -761,12 +768,16 @@
       <div class="pct-list" id="pct-list"></div>
       <div class="card-foot" id="card-foot"></div>
     </div>
-    <p class="shot-hint" id="shot-hint"></p>
-    <div class="sharebar">
-      <button class="share-btn primary" id="btn-share" type="button"></button>
-      <button class="share-btn" id="btn-copy" type="button"></button>
-      <button class="share-btn" id="btn-save-2" type="button"></button>
-    </div>
+    <section class="poster-box" id="poster-box">
+      <h2 id="poster-title"></h2>
+      <p class="poster-hint" id="poster-hint"></p>
+      <img class="poster-img" id="poster-img" alt="" />
+      <div class="sharebar">
+        <button class="share-btn primary" id="btn-share" type="button"></button>
+        <button class="share-btn" id="btn-save-2" type="button"></button>
+        <button class="share-btn" id="btn-copy" type="button"></button>
+      </div>
+    </section>
     <p class="story" id="story"></p>
     <section class="tech">
       <h2 id="tech-title"></h2>
@@ -1199,6 +1210,35 @@ en:{sampleBtn:"See a sample report first",sixTitle:"You get six reports, not one
   "Your answers are never uploaded; they are calculated on your own device. Your result (the four digits and percentages) is saved in this device's browser so you do not have to retest. You can delete it any time with “Clear the saved result”. A different device or cleared browser data means it is gone."]}
 };
 function C(){return lang==="zh-CN"?COPY.zh:(lang==="zh-TW"?COPY.tw:COPY.en);}
+/* Share-poster copy. The poster itself is drawn on canvas in makeCardCanvas();
+   its QR code points at the public site so a friend can scan and take the test. */
+var SITE_URL="https://numanumber.com";
+var SHARE_COPY={
+zh:{title:"你的分享图，已经生成好了",hint:"长按图片保存到相册，就能发朋友圈。图里有你的号、四句简短解析，还有二维码——朋友扫码就能测他自己的号。",
+ save:"保存分享图",saved:"分享图已保存。手机上也可以长按图片，存到相册发朋友圈。",
+ scan:"扫码，测测你几号",scanSub:"60 道题 · 约 3 分钟",scanDims:"关系 · 健康 · 财富 · 快乐",
+ alt:"NUMA {num} 分享图：号牌、简短解析和扫码测试的二维码",sampleTag:"示例号"},
+tw:{title:"你的分享圖，已經生成好了",hint:"長按圖片保存到相簿，就能發朋友圈。圖裡有你的號、四句簡短解析，還有 QR Code——朋友掃碼就能測他自己的號。",
+ save:"保存分享圖",saved:"分享圖已保存。手機上也可以長按圖片，存到相簿發朋友圈。",
+ scan:"掃碼，測測你幾號",scanSub:"60 道題 · 約 3 分鐘",scanDims:"關係 · 健康 · 財富 · 快樂",
+ alt:"NUMA {num} 分享圖：號牌、簡短解析和掃碼測試的 QR Code",sampleTag:"範例號"},
+en:{title:"Your share image is ready",hint:"Long-press the image to save it, then post it anywhere. It carries your number, a short reading, and a QR code — friends scan it to find their own number.",
+ save:"Save share image",saved:"Share image saved. On your phone you can also long-press the image to save it to Photos.",
+ scan:"Scan to find your number",scanSub:"60 questions · about 3 minutes",scanDims:"Relationships · Health · Wealth · Happiness",
+ alt:"NUMA {num} share image: number plate, short reading and a QR code to take the test",sampleTag:"SAMPLE"}};
+function S(){return lang==="zh-CN"?SHARE_COPY.zh:(lang==="zh-TW"?SHARE_COPY.tw:SHARE_COPY.en);}
+/* QR modules for https://numanumber.com (version 2, error correction M),
+   precomputed so the poster needs no library and no network. 1 = dark module. */
+var QR_ROWS=[
+"1111111010110101101111111","1000001000011010101000001","1011101000110001001011101",
+"1011101011000101101011101","1011101010000011101011101","1000001011001000001000001",
+"1111111010101010101111111","0000000010001000100000000","1000101110110000011111001",
+"0101010111011111110011010","1010101000110101000011100","1100110110110011000110110",
+"0111001111000001011101111","1110110100001011100010010","0010001011111111001111100",
+"0000110000010011000110110","1101111111101000111111100","0000000011000011100010000",
+"1111111011000010101010000","1000001000001010100011111","1011101011010110111111111",
+"1011101000101010111100111","1011101001011110011001010","1000001000010101010111110",
+"1111111010001101011000111"];
 function buildSix(){
   var grid=$("six-grid");if(!grid)return;grid.innerHTML="";
   var names=reportNames(),c=C(),zh=isZh();
@@ -1352,9 +1392,10 @@ function applyLang(){
   $("b-yes").textContent=ui[3]; $("b-mid").textContent=ui[4]; $("b-no").textContent=ui[5];
   $("quiz-hint").textContent=ui[6];
   $("t-result").textContent=ui[8]; $("card-brand").textContent=ui[32];
-  $("card-foot").textContent=ui[28]; $("shot-hint").textContent=ui[10];
+  $("card-foot").textContent=ui[28];
+  $("poster-title").textContent=S().title; $("poster-hint").textContent=S().hint;
   $("tech-title").textContent=ui[11]; $("hes-label").textContent=ui[12]; $("stab-label").textContent=ui[13];
-  $("btn-save").textContent=ui[14]; $("btn-retake").textContent=ui[15];
+  $("btn-save").textContent=S().save; $("btn-retake").textContent=ui[15];
   $("float-note").textContent=ui[21]; $("disclaimer").textContent=ui[16];
   applyExtraLabels();
   if(!$("screen-quiz").classList.contains("hidden")&&order.length)renderQ();
@@ -1377,7 +1418,7 @@ function applyExtraLabels(){
   buildSix();refreshSavedBanner();
   $("btn-share").textContent="✦ "+x[0];$("btn-share-2").textContent=x[0];
   $("btn-copy").textContent=x[1];
-  $("btn-save-2").textContent=ui[14];$("btn-save-3").textContent=ui[14];
+  $("btn-save-2").textContent=S().save;$("btn-save-3").textContent=S().save;
   $("btn-retake-2").textContent=ui[15];
   $("sample-title").textContent=x[19];$("sample-label").textContent="NUMA · "+x[19];
   $("faq-title").textContent=x[20];
@@ -1473,7 +1514,7 @@ function buildFaq(){
 }
 function shareText(){
   if(!result)return "NUMA";
-  return fillTpl(X()[3],{num:result.nums.join(""),family:result.family||""});
+  return fillTpl(X()[3],{num:result.nums.join(""),family:result.family||""})+" numanumber.com";
 }
 function copyShareText(){
   var text=shareText();
@@ -1496,7 +1537,7 @@ function shareResult(){
     else copyShareText();
   }
   try{
-    var canvas=makeCardCanvas();
+    var canvas=getPosterCanvas();
     if(canvas.toBlob&&navigator.canShare){
       canvas.toBlob(function(blob){
         if(!blob){shareTextOnly();return;}
@@ -2119,28 +2160,62 @@ function renderResult(){
     dims.appendChild(sec);
   });
   renderPremium();
+  renderPoster();
+}
+var posterCache=null;
+function posterKey(){return result?result.nums.join("")+"|"+result.pcts.join(",")+"|"+lang+"|"+(isSample?"s":""):"";}
+function getPosterCanvas(){
+  if(!result)return null;
+  var key=posterKey();
+  if(posterCache&&posterCache.key===key)return posterCache.canvas;
+  var canvas=makeCardCanvas();
+  posterCache={key:key,canvas:canvas};
+  return canvas;
+}
+/* The share poster is generated as soon as the result renders, so the user
+   can long-press it to save (Moments / Photos) without tapping anything. */
+function renderPoster(){
+  var img=$("poster-img");if(!img||!result)return;
+  var canvas=getPosterCanvas();if(!canvas)return;
+  img.src=canvas.toDataURL("image/png");
+  img.alt=S().alt.replace("{num}",result.nums.join(""));
 }
 function saveCard(){
   if(!result)return;
-  var c=makeCardCanvas();
+  var c=getPosterCanvas();if(!c)return;
   var a=document.createElement("a");
   a.download="NUMA-"+result.nums.join("")+".png";
   a.href=c.toDataURL("image/png");
   document.body.appendChild(a);a.click();a.remove();
+  toast(S().saved);
+}
+function drawQR(x,px,py,cell){
+  var n=QR_ROWS.length,quiet=4*cell,size=n*cell+quiet*2;
+  x.fillStyle="#ffffff";roundRect(x,px,py,size,size,18);x.fill();
+  x.strokeStyle="rgba(169,130,63,.55)";x.lineWidth=2;roundRect(x,px,py,size,size,18);x.stroke();
+  x.fillStyle="#2c2026";
+  for(var r=0;r<n;r++){
+    var row=QR_ROWS[r];
+    for(var col=0;col<n;col++){
+      if(row.charAt(col)==="1")x.fillRect(px+quiet+col*cell,py+quiet+r*cell,cell,cell);
+    }
+  }
+  return size;
 }
 function makeCardCanvas(){
   if(!result)return;
-  var t=L(),ui=t.ui,r=result,W=1080,H=1920;
+  var t=L(),ui=t.ui,r=result,s=S(),W=1080,H=1600;
   var c=document.createElement("canvas");c.width=W;c.height=H;
   var x=c.getContext("2d");
   var serif='"Cormorant Garamond","Noto Serif SC","Songti SC","STSong",Georgia,serif';
   var display='"Marcellus","Noto Serif SC","Songti SC","STSong",Georgia,serif';
-  var ivory="#33262b",muted="#7d6b70",gold="#a9823f",goldSoft="rgba(169,130,63,.6)",rose="#8f4256";
+  var sans='"Source Sans 3","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
+  var ivory="#2c2026",muted="#77656c",gold="#a9823f",goldSoft="rgba(169,130,63,.6)",rose="#8f4256";
   var dimColors=["#b15c6d","#5f8266","#a9823f","#8a6aa8"];
-  function spaced(s){return s.split("").join("\u2009");}
+  function spaced(str){return str.split("").join("\u2009");}
   function fit(text,weight,size,family,maxW){
     x.font=weight+" "+size+"px "+family;
-    while(size>17&&x.measureText(text).width>maxW){size-=2;x.font=weight+" "+size+"px "+family;}
+    while(size>16&&x.measureText(text).width>maxW){size-=2;x.font=weight+" "+size+"px "+family;}
     return size;
   }
   var g=x.createLinearGradient(0,0,W,H);
@@ -2148,75 +2223,93 @@ function makeCardCanvas(){
   x.fillStyle=g;x.fillRect(0,0,W,H);
   x.fillStyle="rgba(169,130,63,.35)";
   for(var sx=70;sx<W;sx+=150){for(var sy=80;sy<H;sy+=190){x.beginPath();x.arc(sx+((sy/190)%2)*60,sy,2.2,0,7);x.fill();}}
-  x.strokeStyle="rgba(143,66,86,.05)";x.lineWidth=1;
-  for(var gx=90;gx<W;gx+=90){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,H);x.stroke();}
-  for(var gy=90;gy<H;gy+=90){x.beginPath();x.moveTo(0,gy);x.lineTo(W,gy);x.stroke();}
   x.strokeStyle=goldSoft;x.lineWidth=2;roundRect(x,38,38,W-76,H-76,6);x.stroke();
   x.strokeStyle="rgba(169,130,63,.3)";x.lineWidth=1;roundRect(x,54,54,W-108,H-108,4);x.stroke();
-  x.textAlign="right";x.fillStyle=gold;x.font="400 34px sans-serif";x.fillText("☾ ✦",W-96,120);
+  x.textAlign="right";x.fillStyle=gold;x.font="400 34px sans-serif";x.fillText("☾ ✦",W-96,118);
+  if(isSample){
+    x.textAlign="left";x.font="700 27px "+sans;
+    var tagW=x.measureText(s.sampleTag).width+44;
+    x.fillStyle="rgba(138,106,168,.16)";roundRect(x,92,76,tagW,48,24);x.fill();
+    x.strokeStyle="rgba(138,106,168,.55)";x.lineWidth=1.5;roundRect(x,92,76,tagW,48,24);x.stroke();
+    x.fillStyle="#6d4f8f";x.fillText(s.sampleTag,114,109);
+  }
 
   x.textAlign="center";x.fillStyle=muted;
-  fit(spaced(ui[32]),"400",36,display,W-260);
-  x.fillText(spaced(ui[32]),W/2,158);
+  fit(spaced(ui[32]),"400",36,display,W-300);
+  x.fillText(spaced(ui[32]),W/2,134);
 
-  var ng=x.createLinearGradient(0,210,0,470);
+  var ng=x.createLinearGradient(0,190,0,430);
   ng.addColorStop(0,"#8f4256");ng.addColorStop(.52,"#b15c6d");ng.addColorStop(1,"#a9823f");
-  x.fillStyle=ng;x.font="400 248px "+display;
-  x.fillText(r.nums.join("\u2009"),W/2,462);
+  x.fillStyle=ng;x.font="400 206px "+display;
+  x.fillText(r.nums.join("\u2009"),W/2,362);
 
   x.fillStyle=ivory;
-  fit(r.family,"600",62,serif,W-240);
-  x.fillText(r.family,W/2,562);
+  fit(r.family,"700",60,serif,W-240);
+  x.fillText(r.family,W/2,444);
   x.fillStyle=gold;
-  fit(spaced(r.familyEn.toUpperCase()),"400",27,"sans-serif",W-240);
-  x.fillText(spaced(r.familyEn.toUpperCase()),W/2,618);
+  fit(spaced(r.familyEn.toUpperCase()),"400",26,sans,W-240);
+  x.fillText(spaced(r.familyEn.toUpperCase()),W/2,494);
 
   x.strokeStyle="rgba(143,66,86,.22)";x.lineWidth=1;
-  x.beginPath();x.moveTo(110,668);x.lineTo(W/2-34,668);x.stroke();
-  x.beginPath();x.moveTo(W/2+34,668);x.lineTo(W-110,668);x.stroke();
-  x.fillStyle=gold;x.font="400 30px sans-serif";x.textAlign="center";x.fillText("✦",W/2,678);
+  x.beginPath();x.moveTo(110,530);x.lineTo(W/2-34,530);x.stroke();
+  x.beginPath();x.moveTo(W/2+34,530);x.lineTo(W-110,530);x.stroke();
+  x.fillStyle=gold;x.font="400 30px sans-serif";x.textAlign="center";x.fillText("✦",W/2,540);
 
-  var vSize=35,lines;
-  x.textAlign="left";x.fillStyle=ivory;
-  do{
-    x.font="400 "+vSize+"px sans-serif";
-    lines=wrapText(x,r.verdict,W-220);
-    if(lines.length>9)vSize-=2;
-  }while(lines.length>9&&vSize>25);
-  var lineH=Math.round(vSize*1.45);
-  lines.forEach(function(line,i){x.fillText(line,110,742+i*lineH);});
-  var verdictEnd=742+lines.length*lineH;
-
-  var rowsStart=Math.max(1120,verdictEnd+64);
-  var rowH=Math.max(118,Math.min(152,(1760-rowsStart)/4));
+  /* Short report: one labelled line per digit, shrunk to fit its band. */
+  var reportTop=592,reportBudget=442,vSize=36,blocks=null,totalH=0;
+  while(vSize>=23){
+    x.font="400 "+vSize+"px "+sans;
+    blocks=r.nums.map(function(n,d){
+      var txt=t.verdict[d][r.bands[d]]+((lang==="zh-CN"||lang==="zh-TW"||lang==="ja")?"。":".");
+      return wrapText(x,txt,684);
+    });
+    totalH=blocks.reduce(function(sum,lines){return sum+lines.length*Math.round(vSize*1.42)+20;},0)-20;
+    if(totalH<=reportBudget)break;
+    vSize-=2;
+  }
+  var lineH=Math.round(vSize*1.42),ry=reportTop;
+  var blockGap=20+Math.max(0,reportBudget-totalH)/3;
   r.nums.forEach(function(n,d){
-    var y=rowsStart+d*rowH;
-    x.strokeStyle="rgba(143,66,86,.16)";x.lineWidth=1;
-    x.beginPath();x.moveTo(110,y-44);x.lineTo(W-110,y-44);x.stroke();
-    x.textAlign="left";x.fillStyle=ivory;
-    fit(t.dims[d],"700",38,"sans-serif",430);
-    x.fillText(t.dims[d],110,y);
-    x.textAlign="right";x.fillStyle=dimColors[d];x.font="400 48px "+display;
-    x.fillText(r.pcts[d]+"%",W-230,y);
-    x.fillStyle=muted;
-    fit(ui[9]+" "+n,"400",28,"sans-serif",130);
-    x.fillText(ui[9]+" "+n,W-110,y);
-    x.textAlign="left";x.fillStyle=muted;
-    fit(ui[30]+": "+leanText(d),"400",27,"sans-serif",W-220);
-    x.fillText(ui[30]+": "+leanText(d),110,y+40);
-    x.fillStyle="rgba(143,66,86,.14)";roundRect(x,110,y+58,W-220,7,3);x.fill();
-    var fg=x.createLinearGradient(110,0,W-110,0);
-    fg.addColorStop(0,dimColors[d]);fg.addColorStop(1,"#c6a15b");
-    x.fillStyle=fg;roundRect(x,110,y+58,Math.max(10,(W-220)*r.pcts[d]/100),7,3);x.fill();
+    x.textAlign="left";x.fillStyle=dimColors[d];
+    fit(t.dims[d]+" "+n,"700",33,serif,160);
+    x.fillText(t.dims[d]+" "+n,110,ry);
+    x.fillStyle=ivory;x.font="400 "+vSize+"px "+sans;
+    blocks[d].forEach(function(line,i){x.fillText(line,286,ry+i*lineH);});
+    ry+=blocks[d].length*lineH+blockGap;
   });
 
-  var statsY=rowsStart+4*rowH+18;
-  x.textAlign="center";x.fillStyle=muted;
-  fit(ui[12]+" "+r.hesPct+"%  ✦  "+ui[13]+" "+ui[18+r.stabBand],"400",30,"sans-serif",W-240);
-  x.fillText(ui[12]+" "+r.hesPct+"%  ✦  "+ui[13]+" "+ui[18+r.stabBand],W/2,statsY);
+  /* Percentage bars. */
+  var rowsStart=reportTop+reportBudget+28,rowH=56;
+  r.nums.forEach(function(n,d){
+    var y=rowsStart+d*rowH;
+    x.textAlign="left";x.fillStyle=ivory;
+    fit(t.dims[d],"700",32,sans,196);
+    x.fillText(t.dims[d],110,y);
+    x.fillStyle="rgba(143,66,86,.14)";roundRect(x,322,y-24,492,10,5);x.fill();
+    var fg=x.createLinearGradient(322,0,814,0);
+    fg.addColorStop(0,dimColors[d]);fg.addColorStop(1,"#c6a15b");
+    x.fillStyle=fg;roundRect(x,322,y-24,Math.max(12,492*r.pcts[d]/100),10,5);x.fill();
+    x.textAlign="right";x.fillStyle=dimColors[d];x.font="400 44px "+display;
+    x.fillText(r.pcts[d]+"%",W-110,y+2);
+  });
+
+  /* QR footer: scan to take the test. */
+  var footY=rowsStart+4*rowH+4;
+  x.strokeStyle="rgba(143,66,86,.22)";x.lineWidth=1;
+  x.beginPath();x.moveTo(110,footY);x.lineTo(W-110,footY);x.stroke();
+  var qrSize=drawQR(x,110,footY+34,6);
+  var tx=110+qrSize+44;
+  x.textAlign="left";x.fillStyle=rose;
+  fit(s.scan,"700",47,serif,W-tx-110);
+  x.fillText(s.scan,tx,footY+96);
+  x.fillStyle=muted;
+  fit(s.scanSub,"400",31,sans,W-tx-110);
+  x.fillText(s.scanSub,tx,footY+146);
+  fit(s.scanDims,"400",29,sans,W-tx-110);
+  x.fillText(s.scanDims,tx,footY+192);
   x.fillStyle=gold;
-  fit(spaced(ui[28]),"italic 600",36,serif,W-240);
-  x.fillText(spaced(ui[28]),W/2,H-108);
+  fit(spaced("numanumber.com"),"400",33,display,W-tx-110);
+  x.fillText(spaced("numanumber.com"),tx,footY+238);
 
   return c;
 }
@@ -2293,6 +2386,9 @@ document.addEventListener("keydown",function(e){
   else if(e.key==="2")pick(0.5);
   else if(e.key==="3")pick(0);
   else if(e.key==="ArrowLeft"&&!busy&&cur>0){cur--;renderQ();}
+});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){
+  if(result&&!$("screen-result").classList.contains("hidden")){posterCache=null;renderPoster();}
 });
 initReveal();
 initHeroDigits();

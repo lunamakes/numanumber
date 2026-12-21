@@ -776,8 +776,8 @@
       <div class="sharebar">
         <button class="share-btn primary" id="btn-share" type="button"></button>
         <button class="share-btn" id="btn-save-2" type="button"></button>
+        <button class="share-btn" id="btn-hide-wealth" type="button" style="background:#a9823f;color:#fff;border-color:#a9823f;font-weight:700"></button>
         <button class="share-btn" id="btn-copy" type="button"></button>
-        <button class="share-btn" id="btn-hide-wealth" type="button"></button>
       </div>
     </section>
     <p class="story" id="story"></p>
@@ -2376,7 +2376,7 @@ $("btn-prev").addEventListener("click",function(){if(busy||cur===0)return;cur--;
 $("btn-share").addEventListener("click",shareResult);
 $("btn-share-2").addEventListener("click",shareResult);
 $("btn-copy").addEventListener("click",copyShareText);
-function paintHideWealthBtn(){$("btn-hide-wealth").textContent=hideWealth?(isZh()?"显示财富":"Show wealth"):(isZh()?"藏起财富":"Hide wealth");}
+function paintHideWealthBtn(){$("btn-hide-wealth").textContent=hideWealth?(isZh()?"👁 显示财富":"👁 Show wealth"):(isZh()?"🔒 藏起财富":"🔒 Hide wealth");}
 $("btn-hide-wealth").addEventListener("click",function(){hideWealth=!hideWealth;posterCache=null;paintHideWealthBtn();renderPoster();});
 paintHideWealthBtn();
 $("btn-save-2").addEventListener("click",saveCard);

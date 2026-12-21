@@ -1130,7 +1130,8 @@ var lang="zh-CN", order=[], answers=[], cur=0, busy=false, result=null;
 function L(){return LANGS[lang]||LANGS["en"];}
 function band(n){return n<=3?0:(n<=6?1:2);}
 function detectLang(){
-  var nav=(navigator.language||"en").toLowerCase();
+  try{var q=new URLSearchParams(location.search).get("lang");if(q&&(LANGS[q]||q==="zh-CN"||q==="zh-TW"))return q;}catch(e){}
+  var nav=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();
   if(nav.indexOf("zh-tw")===0||nav.indexOf("zh-hk")===0||nav.indexOf("zh-mo")===0||nav.indexOf("zh-hant")===0)return "zh-TW";
   if(nav.indexOf("zh")===0)return "zh-CN";
   if(nav.indexOf("fil")===0||nav.indexOf("tl")===0)return "tl";

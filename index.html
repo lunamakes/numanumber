@@ -1474,7 +1474,7 @@ function updateUnlockLabel(){
     :(plan==="single"
       ?"Tap below to open the Stripe checkout and pay $4.99. After paying, come back to this page and tap \u201cI have paid — unlock my reports\u201d."
       :"Tap below to open the Stripe checkout and pay $9.99 for all six reports. After paying, come back here and tap \u201cI have paid — unlock my reports\u201d.");
-  var canUnlock=payPending||unlockedPaid;
+  var canUnlock=unlockedPaid;
   $("btn-modal-unlock").disabled=!canUnlock;
   $("modal-hint").textContent=canUnlock
     ?(zh?"付完款了？点上面按钮，报告马上打开。":"Paid already? Tap the button above and your reports open right away.")
@@ -2384,9 +2384,20 @@ $("btn-modal-pay").addEventListener("click",function(){
   updateUnlockLabel();
 });
 $("btn-modal-unlock").addEventListener("click",function(){
-  if(!payPending&&!unlockedPaid)return;
+  if(!unlockedPaid)return;
   closeModal();unlockReports(true,false,true);
 });
+(function(){
+  try{
+    var tok=new URLSearchParams(location.search).get("unlock_token");
+    if(!tok)return;
+    fetch("https://numa-pay.judyfeng6688.workers.dev/verify?token="+encodeURIComponent(tok))
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d&&d.ok){unlockReports(false,true,true);history.replaceState(null,"",location.pathname);}
+      }).catch(function(){});
+  }catch(e){}
+})();
 $("btn-modal-close").addEventListener("click",closeModal);
 $("btn-legal-close").addEventListener("click",closeLegal);
 $("legal-back").addEventListener("click",function(e){if(e.target===$("legal-back"))closeLegal();});

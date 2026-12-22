@@ -5,26 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>NUMA 人格号测试</title>
+<title>NUMA 人格号码测试</title>
 <meta name="description" content="你几号？60 道题，3 分钟，测出关系、健康、财富、快乐四位数字，再拿到关系、健康、财富、快乐、职业、配对六份详细报告。" />
-<meta name="theme-color" content="#faf5ee" />
+<meta name="theme-color" content="#f4f0fb" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Marcellus&family=Noto+Serif+SC:wght@500;600;700;900&family=Noto+Sans+SC:wght@400;500;700;900&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 <style>
   :root{
     color-scheme:light;
-    --bg:#faf5ee; --card:#fffdf9; --ink:#33262b; --muted:#7d6b70;
-    --line:#e8d9cd; --line-soft:#efe3d6; --track:#eee0d2;
-    --gold:#a9823f; --gold-2:#c6a15b; --gold-soft:#f3e7cf;
-    --rose:#b15c6d; --rose-deep:#8f4256; --wine:#8f4256;
-    --d0:#b15c6d; --d1:#5f8266; --d2:#a9823f; --d3:#8a6aa8;
-    --d0s:#f7e3e6; --d1s:#e3ecdf; --d2s:#f3e7cf; --d3s:#eae2f2;
-    --plate:#fffaf2; --plate-2:#f7e9dc; --ivory:#33262b;
-    --card-ink:#33262b; --card-muted:#7d6b70; --card-line:rgba(143,66,86,.18);
-    --cta-bg:#8f4256; --cta-ink:#fff8f0;
-    --cta-grad:linear-gradient(120deg,#8f4256,#b15c6d 55%,#c6a15b);
-    --shadow:0 30px 70px rgba(143,66,86,.18);
+    --bg:#f4f0fb; --card:rgba(255,255,255,.72); --ink:#342b45; --muted:#7a7290;
+    --line:#ddd2f0; --line-soft:#e9e2f7; --track:#e6def5;
+    --gold:#b08d4f; --gold-2:#d4af6e; --gold-soft:#f6ecd7;
+    --rose:#8a6fc0; --rose-deep:#6d4fa8; --wine:#6d4fa8;
+    --d0:#9a7bc8; --d1:#6f9a8a; --d2:#b08d4f; --d3:#7d6fc4;
+    --d0s:#ece3fa; --d1s:#e0f0ea; --d2s:#f6ecd7; --d3s:#e6e0fb;
+    --plate:rgba(255,255,255,.66); --plate-2:#e9e1f9; --ivory:#342b45;
+    --card-ink:#342b45; --card-muted:#7a7290; --card-line:rgba(143,66,86,.18);
+    --cta-bg:#7a5bb5; --cta-ink:#fff8f0;
+    --cta-grad:linear-gradient(120deg,#7a5bb5,#9a7bc8 55%,#d4af6e);
+    --shadow:0 30px 70px rgba(122,91,181,.20);
     --display:"Marcellus","Songti SC","STSong","Noto Serif SC",Georgia,serif;
     --serif:"Cormorant Garamond","Songti SC","STSong","Noto Serif SC",Georgia,serif;
     --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans",sans-serif;
@@ -651,6 +651,7 @@
     .v-line{grid-template-columns:48px 1fr;gap:10px}
   }
 
+.card,.plate,[class*=card]{backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)} body{background:linear-gradient(165deg,#f7f3fd 0%,#ece4fa 42%,#e2d8f7 72%,#f3ecdf 115%) fixed!important}
 </style>
 </head>
 <body>
@@ -888,12 +889,12 @@ var FAM=[
  [["守夜人","Night Keeper"],["收藏家","Collector"],["探险家","Explorer"]]
 ];
 var LANGS={
-"zh-CN":{name:"简体中文",ui:["你的人格号\n是几号？","关系、健康、财富、快乐——\n四位数字，一眼看清你现在过得怎么样。\n哪一位最亮？哪一位在拖后腿？测完就知道。","测测我是几号","是","说不准","不是","像你，就点「是」。不像，就点「不是」。拿不准，点「说不准」——犹豫也算数。","第","你的号，出来了","数字","截图存下这张号牌，发给朋友问一句：你几号？","你的答题小档案","犹豫指数","前后一不一致","保存号牌图片","重新测一次","NUMA 是用来认识自己的，不是医疗或心理诊断。健康那份不替代医生，职业和配对是倾向参考，不保证结果。建议 16 岁以上使用。","两边都占一点","偏低","居中","偏高","数字会动，这很正常。状态好一点、累一点，某一位上下浮动 1，都不奇怪。它记的是现在这一版的你，不是给你贴一辈子的标签。","60 道题","每题只选一个","约 3 分钟","60 道题里，你有 {h}% 选了「说不准」。犹豫多，不代表不准——恰恰说明你这段时间本来就摇摆。数字把这份摇摆，也老老实实算进去了。","这一项看你前后答得一不一致：同一件事换个问法，你的答案对不对得上。隔几个月再测一次，看看哪一位先变——先变的那个，就是你最近最用力的地方。","{a}。\n{b}。\n这两面，都是你。","你 几 号 ？","语言 Language","偏向","凭第一感觉选，别想太久。没有对错，也没有好坏——数字低不是缺点，数字高也不是满分，每一位都有它自己的好处。","NUMA 人格号"],
+"zh-CN":{name:"简体中文",ui:["你的人格号码\n是几号？","关系、健康、财富、快乐——\n四位数字，一眼看清你现在过得怎么样。\n哪一位最亮？哪一位在拖后腿？测完就知道。","测测我是几号","是","说不准","不是","像你，就点「是」。不像，就点「不是」。拿不准，点「说不准」——犹豫也算数。","第","你的号，出来了","数字","截图存下这张号牌，发给朋友问一句：你几号？","你的答题小档案","犹豫指数","前后一不一致","保存号牌图片","重新测一次","NUMA 是用来认识自己的，不是医疗或心理诊断。健康那份不替代医生，职业和配对是倾向参考，不保证结果。建议 16 岁以上使用。","两边都占一点","偏低","居中","偏高","数字会动，这很正常。状态好一点、累一点，某一位上下浮动 1，都不奇怪。它记的是现在这一版的你，不是给你贴一辈子的标签。","60 道题","每题只选一个","约 3 分钟","60 道题里，你有 {h}% 选了「说不准」。犹豫多，不代表不准——恰恰说明你这段时间本来就摇摆。数字把这份摇摆，也老老实实算进去了。","这一项看你前后答得一不一致：同一件事换个问法，你的答案对不对得上。隔几个月再测一次，看看哪一位先变——先变的那个，就是你最近最用力的地方。","{a}。\n{b}。\n这两面，都是你。","你 几 号 ？","语言 Language","偏向","凭第一感觉选，别想太久。没有对错，也没有好坏——数字低不是缺点，数字高也不是满分，每一位都有它自己的好处。","NUMA 人格号码"],
 dims:["关系","健康","财富","快乐"],
 facets:["热闹还是安静","懂不懂人心","会不会表达","情绪稳不稳","累了怎么恢复","睡得好不好","做事有没有章法","钱花得有没有数","想不想往上走","爱不爱尝鲜","会不会玩","日子讲究不讲究"],
-leanL:["一个人待着最回血","敏感，累了就得躺平","够花就行，不爱被钱绑","老地方最安心"],
+leanL:["一个人待着最回血","敏感，累了就得躺平","钱流动起来，敢出手","老地方最安心"],
 leanH:["人越多越来劲","睡一觉满血复活","有目标，敢争取","新店新歌都想试"],
-verdict:[["一个人待着最回血。朋友不多，但个个过命；闲聊三句就累，深聊一夜不困","热闹能接，安静能待。外人面前随和，自己人面前才露真心","人越多，你越来劲。朋友多、记性好，谁难受你都看得出来"],["身体和情绪都很敏感。别人熬一夜没事，你熬一夜缓三天——累了就得真休息","状态像潮汐，有涨有落。好在你知道怎么哄自己：睡一觉、散散步，慢慢就回来了","情绪稳，恢复快。别人慌成一团时，你还能稳稳把事情理清"],["钱够花就行，不爱被目标绑着。日子过得松弛，机会来了反而看得清","大事靠谱，小事随缘。赚钱有节奏，花钱有分寸，不冲动也不抠门","目标写在脸上，行动跟得上。说到做到，敢争取——搞钱这件事，你是认真的"],["老地方、老朋友、老口味，最让你安心。认准的日子，能安安稳稳过十年","既要安心，也要新鲜。熟悉的日子里，你总能给自己找点小惊喜","新店、新歌、新城市，都想第一个试。舍得玩，也会玩，日子自带滋味"]],
+verdict:[["一个人待着最回血。朋友不多，但个个过命；闲聊三句就累，深聊一夜不困","热闹能接，安静能待。外人面前随和，自己人面前才露真心","人越多，你越来劲。朋友多、记性好，谁难受你都看得出来"],["身体和情绪都很敏感。别人熬一夜没事，你熬一夜缓三天——累了就得真休息","状态像潮汐，有涨有落。好在你知道怎么哄自己：睡一觉、散散步，慢慢就回来了","情绪稳，恢复快。别人慌成一团时，你还能稳稳把事情理清"],["钱在你手里是流动的，不囤着。机会来了你敢出手，赚到也敢花在刀刃上","大事靠谱，小事随缘。赚钱有节奏，花钱有分寸，不冲动也不抠门","目标写在脸上，行动跟得上。说到做到，敢争取——搞钱这件事，你是认真的"],["老地方、老朋友、老口味，最让你安心。认准的日子，能安安稳稳过十年","既要安心，也要新鲜。熟悉的日子里，你总能给自己找点小惊喜","新店、新歌、新城市，都想第一个试。舍得玩，也会玩，日子自带滋味"]],
 q:["周末没人约，我会主动喊朋友出来。","人一多，我就想找个角落安静待会儿。","认识新朋友对我来说很开心，不费劲。","能发消息说清的事，我尽量不见面。","冷场时，我会主动找话题把气氛带起来。","朋友难受时，我会放下手机陪着聊。","别人哭时，我先想解决问题，不太会安慰。","朋友的喜好和忌口，我都记得清清楚楚。","气氛不对我能察觉，但不会主动去哄人。","吃饭选餐厅，我常先问大家想吃什么。","心里有话，我会直接说出来。","有意见我也习惯先听别人说完再开口。","吵架后，我通常是先递台阶的那个人。","对错面前，我不会为了和气就装同意。","在亲近的人面前，我能完全放松做自己。","遇到突发状况，我能很快冷静下来。","一点小事就能让我烦躁很久。","别人一句话，我会反复想一整天。","心情不好时，我知道怎么让自己好起来。","我大多数时候情绪平稳，不大起大落。","忙完一阵，我很快就能恢复精力。","压力大时，我会失眠或胃口变差。","累的时候我会主动休息，不硬撑。","事情堆在一起，我就容易慌。","放假时我能真正放松，不惦记工作。","我睡眠规律，醒来精神不错。","我经常熬夜，第二天靠咖啡撑。","我会规律运动或散步活动身体。","身体不舒服时，我常拖着不去看。","我吃饭规律，不常暴饮暴食。","做事前，我习惯先想好步骤再动手。","答应的事，我大多能按时完成。","事情常拖到最后一刻才处理。","我定的目标，再慢也会一点点推进。","临时改计划对我来说毫无压力。","我清楚自己每月钱花在哪里。","看到喜欢的东西，我常冲动买单。","我会定期存钱，哪怕金额不大。","借钱或分期时，我很少算总成本。","买大件前，我会比价并等一等。","我对赚钱和事业有明确目标。","机会来了，我敢主动争取。","太麻烦的事，我容易半途放弃。","我愿意为长期回报忍受短期辛苦。","现在收入够用就行，我不想太拼。","新开的店，我总想第一个去试。","点外卖我来回就那几家，懒得换。","去没去过的地方，比熟悉的地方更让我兴奋。","新玩意儿我会先观望很久再说。","朋友推荐的新歌新剧，我当天就去看。","我很容易被逗笑，笑点不高。","忙起来我就忘了玩，快乐总排最后。","我有让自己开心的固定小爱好。","休息时我也觉得应该做点有用的事。","和朋友玩闹时，我能完全放开。","好看的晚霞或橱窗，我会停下来拍一张。","东西实用就行，样子我完全不在意。","我会花心思布置住的地方。","吃到好吃的，我会慢慢品味。","日子平淡时，我也能找到小确幸。"]},
 "zh-TW":{name:"繁體中文",ui:["你的人格號\n是幾號？","關係、健康、財富、快樂——\n四位數字，一眼看清你現在過得怎麼樣。\n哪一位最亮？哪一位在拖後腿？測完就知道。","測測我是幾號","是","說不準","不是","像你，就點「是」。不像，就點「不是」。拿不準，點「說不準」——猶豫也算數。","第","你的號，出來了","數字","截圖存下這張號牌，發給朋友問一句：你幾號？","你的答題小檔案","猶豫指數","前後一不一致","保存號牌圖片","重新測一次","NUMA 人格號用於娛樂與自我探索，不構成心理診斷，也不做職業或婚戀斷言。題目與文案為原創。","居中平衡","低檔","中檔","高檔","數字會動，這很正常。狀態好一點、累一點，某一位上下浮動 1，都不奇怪。它記的是現在這一版的你，不是給你貼一輩子的標籤。","60 道題","每題只選一個","約 3 分鐘","60 道題裡，你有 {h}% 選了「說不準」。猶豫多，不代表不準——恰恰說明你這段時間本來就搖擺。數字把這份搖擺，也老老實實算進去了。","這一項看你前後答得一不一致：同一件事換個問法，你的答案對不對得上。隔幾個月再測一次，看看哪一位先變——先變的那個，就是你最近最用力的地方。","{a}。\n{b}。\n這兩面，都是你。","你 幾 號 ？","語言 Language","偏向","憑第一感覺選，別想太久。沒有對錯，也沒有好壞——數字低不是缺點，數字高也不是滿分，每一位都有它自己的好處。","NUMA 人格號"],
 dims:["關係","健康","財富","快樂"],
@@ -905,7 +906,7 @@ q:["週末沒人約，我會主動喊朋友出來。","人一多，我就想找�
 "en":{name:"English",ui:["What is your\nNUMA number?","Relationships, health, wealth, happiness —\nfour digits that show how life is really going.\nWhich one shines? Which one drags? Take the test and see.","Find my number","Yes","Not sure","No","Sounds like you? Tap Yes. Not you? Tap No. Torn? Tap Not sure — hesitation counts too.","Question","Your number is in","Digit","Screenshot this plate and ask a friend: what is your number?","Your answer profile","Hesitation index","Consistency","Save plate image","Take it again","NUMA and its six reports are for entertainment and self-discovery. Not a medical or psychological diagnosis; health content does not replace a doctor's advice; career and compatibility are tendency references with no guaranteed outcomes. Ages 16+ recommended.","A bit of both","Low","Mid","High","Your digits move, and that is normal. A good week or a tired one can nudge a digit by 1. This is a snapshot of you now, not a label for life.","60 questions","One tap each","About 3 minutes","You picked Not sure on {h}% of the questions. That does not make the result vague — it honestly records where you are torn right now, and the digits include it.","This checks whether you answered the same thing the same way when it was asked differently. Retake it in a few months and watch which digit moves first — that is where your energy has been going.","{a}.\n{b}.\nBoth of those are you.","What is your number?","Language","Leans toward","Go with your first feeling and do not overthink. There is no right answer — a low digit is not a flaw and a high one is not a trophy. Each has its own gift.","NUMA Number"],
 dims:["Relationships","Health","Wealth","Happiness"],
 facets:["Crowds or quiet","Reading people","Saying it out loud","Steady or stormy","Bouncing back","Sleep & body","Getting things done","Money sense","Wanting more","Trying new things","Knowing how to play","Savoring the day"],
-leanL:["Recharges alone","Sensitive, needs real rest","Enough is enough","Loves the familiar"],
+leanL:["Recharges alone","Sensitive, needs real rest","Money in motion","Loves the familiar"],
 leanH:["Lights up around people","Sleeps it off, back to full","Driven, goes for it","First to try the new thing"],
 verdict:[["You recharge alone. Few friends, but the real ones; small talk tires you in three sentences, deep talk keeps you up all night","You handle noise and quiet alike. Easygoing with strangers, your true self only with your own people","The more people, the more energy. Many friends, a great memory, and you always notice who is hurting"],["Body and feelings, both sensitive. Others pull an all-nighter and shrug; you need three days — when you are tired, rest for real","Your state moves like a tide. The good news: you know how to bring yourself back — sleep, a walk, a little time","Steady mood, fast recovery. When everyone else is panicking, you are the one calmly sorting it out"],["Enough money is enough. Goals do not own you, life stays light, and chances are easier to spot that way","Reliable on the big things, relaxed on the small. You earn with rhythm and spend with sense","Your goals are written on your face and your actions keep up. You mean business about money"],["Old places, old friends, old favorites — that is where you feel safe. A life you trust can run happily for a decade","You want comfort and freshness both. Inside familiar days, you always find yourself a small surprise","New cafe, new song, new city — you want to be first. You spend on joy and know how to enjoy it"]],
 q:["If nobody invites me on the weekend, I invite friends out myself.","In a big crowd, I want to find a quiet corner.","Meeting new people is fun and easy for me.","If a message can handle it, I avoid meeting in person.","When conversation dies, I start a new topic.","When a friend feels awful, I put my phone down and talk with them.","When someone cries, I first solve the problem; comforting is hard for me.","I remember my friends' likes and food restrictions clearly.","I notice bad vibes but rarely cheer people up first.","When choosing a restaurant, I ask what everyone wants.","If something is on my mind, I say it directly.","Even with an opinion, I usually let others finish first.","After a fight, I am usually the one who offers an olive branch.","When something is wrong, I will not pretend to agree for peace.","With people close to me, I can fully relax and be myself.","In a sudden crisis, I calm down quickly.","A small thing can irritate me for a long time.","One comment from someone can replay in my head all day.","When I feel low, I know how to lift myself up.","Most of the time my mood is steady, not up and down.","After a busy stretch, my energy comes back quickly.","Under stress, I sleep badly or lose my appetite.","When tired, I rest on purpose instead of pushing through.","When tasks pile up, I easily panic.","On days off, I truly relax and forget work.","My sleep is regular and I wake up refreshed.","I often stay up late and rely on coffee the next day.","I exercise or walk regularly to move my body.","When I feel unwell, I often delay seeing a doctor.","I eat regularly and rarely binge.","Before starting, I plan the steps first.","I mostly finish what I promised, on time.","I often leave things until the last minute.","My goals move forward slowly but surely.","Changing plans at the last minute does not stress me.","I know where my money goes each month.","When I see something I like, I often buy on impulse.","I save money regularly, even small amounts.","With loans or installments, I rarely calculate the total cost.","Before a big purchase, I compare prices and wait.","I have clear goals for money and career.","When an opportunity comes, I actively go for it.","Troublesome things make me give up halfway.","I accept short-term hardship for long-term rewards.","Enough income is fine; I do not want to push too hard.","I want to be first to try a new shop or restaurant.","I order takeout from the same few places.","A place I have never been excites me more than a familiar one.","With new gadgets or trends, I watch for a long time first.","If a friend recommends a new song or show, I check it the same day.","I laugh easily; my sense of humor is easily triggered.","When busy, I forget to play; happiness comes last.","I have small hobbies that reliably make me happy.","Even when resting, I feel I should do something useful.","With friends, I can completely let loose and play.","A beautiful sunset or shop window makes me stop and take a photo.","Useful is enough; I do not care how things look.","I put thought into decorating where I live.","When food is delicious, I savor it slowly.","Even on plain days, I find small joys."]}
@@ -1776,9 +1777,9 @@ zh:{links:["隐私政策","服务条款","退款政策","免责声明","Cookie �
 note:"NUMA 是用来认识自己的，不是医疗或心理诊断。健康内容不替代医生建议。建议 16 岁以上使用。付款通过 Stripe 安全处理：单份 $4.99，六份打包 $9.99（美元）。",
 docs:[
 ["隐私政策",[["答案，只在你的设备里算","60 道题的答案只在你的手机或电脑浏览器里计算，不上传到服务器。我们不要求注册账号，也不收集姓名、电话等身份信息。"],["结果保存在哪","测完后，你的四位数字和百分比会保存在这台设备的浏览器里（本地存储），下次打开不用重测。答案本身不保存。你随时可以点页面上的「清除保存的结果」删掉它；换设备或清除浏览器数据，记录也会消失。"],["分享与保存","分享图片和复制文案由你的设备生成，只有你主动分享时才会离开你的设备。"],["第三方服务","页面使用 Google Fonts 加载字体，该服务可能记录基本的网络请求信息（如 IP 地址），请参阅 Google 的隐私政策。付款通过 Stripe 处理：你的银行卡等付款信息由 Stripe 收集和处理，本站不接触、不保存你的卡号；Stripe 会向我们提供付款记录（如邮箱、金额、时间），用于核对订单与退款。"],["你的权利","由于我们不保存你的答案和个人信息，无需申请删除；如有疑问，可通过「联系我们」与我们联系。"]]],
-["服务条款",[["服务内容","NUMA 提供基于问卷答案的人格号测试与解读报告，用于娱乐与自我探索。报告内容基于你的答题百分比生成，是倾向性描述，不保证与你的实际情况完全一致，也不保证任何结果。"],["付费说明","付费报告价格在页面上明示（美元）：单份 $4.99；六份打包 $9.99，税费以付款页显示为准。点击解锁将跳转 Stripe 安全付款页；付款完成后回到本页点「我已付款，解锁报告」即可查看。解锁状态保存在你付款时使用的这台设备浏览器里，请保留 Stripe 付款凭证；换设备或清除浏览器数据后无法打开时，凭付款凭证联系我们重新开通。付款即表示同意本条款。"],["使用规范","请勿将本站内容用于医疗、心理诊断、招聘筛选、婚恋断言等严肃决策场景；请勿批量抓取或转售报告内容。"],["年龄提示","建议 16 岁以上使用。未满 16 岁请在家长或监护人陪同下使用，付费功能仅限成年人或经监护人同意后使用。"]]],
+["服务条款",[["服务内容","NUMA 提供基于问卷答案的人格号码测试与解读报告，用于娱乐与自我探索。报告内容基于你的答题百分比生成，是倾向性描述，不保证与你的实际情况完全一致，也不保证任何结果。"],["付费说明","付费报告价格在页面上明示（美元）：单份 $4.99；六份打包 $9.99，税费以付款页显示为准。点击解锁将跳转 Stripe 安全付款页；付款完成后回到本页点「我已付款，解锁报告」即可查看。解锁状态保存在你付款时使用的这台设备浏览器里，请保留 Stripe 付款凭证；换设备或清除浏览器数据后无法打开时，凭付款凭证联系我们重新开通。付款即表示同意本条款。"],["使用规范","请勿将本站内容用于医疗、心理诊断、招聘筛选、婚恋断言等严肃决策场景；请勿批量抓取或转售报告内容。"],["年龄提示","建议 16 岁以上使用。未满 16 岁请在家长或监护人陪同下使用，付费功能仅限成年人或经监护人同意后使用。"]]],
 ["退款政策",[["退款原则","数字报告一经解锁交付，原则上不支持无理由退款。"],["可退款情形","如遇重复扣款、付款后无法解锁等技术问题，请在付款后 14 天内联系我们，核实后全额退款或重新开通。"],["联系方式","退款申请请通过「联系我们」中的邮箱提出，并附 Stripe 付款凭证。"]]],
-["免责声明",[["用途说明","NUMA 人格号及六份报告（关系、健康、财富、快乐、职业、配对）仅用于娱乐与自我探索，基于心理学常见的自我报告问卷思路设计，但不构成医疗诊断、心理诊断或治疗建议。"],["健康内容","健康报告中的作息、压力、身体相关建议为一般性生活建议，不替代医生或其他专业人士的意见。如有身体或心理不适，请及时就医或寻求专业帮助。"],["职业与配对内容","职业与配对报告为倾向性参考，不保证求职、晋升、收入或关系结果，重大决定请结合实际情况与专业意见。"],["准确性说明","测试结果记录的是你答题当下的自我感受，可能随状态浮动；我们不保证结果与你的实际情况完全一致。"]]],
+["免责声明",[["用途说明","NUMA 人格号码及六份报告（关系、健康、财富、快乐、职业、配对）仅用于娱乐与自我探索，基于心理学常见的自我报告问卷思路设计，但不构成医疗诊断、心理诊断或治疗建议。"],["健康内容","健康报告中的作息、压力、身体相关建议为一般性生活建议，不替代医生或其他专业人士的意见。如有身体或心理不适，请及时就医或寻求专业帮助。"],["职业与配对内容","职业与配对报告为倾向性参考，不保证求职、晋升、收入或关系结果，重大决定请结合实际情况与专业意见。"],["准确性说明","测试结果记录的是你答题当下的自我感受，可能随状态浮动；我们不保证结果与你的实际情况完全一致。"]]],
 ["Cookie 说明",[["本站的 Cookie 与本地存储","本站不使用广告或追踪类 Cookie。只用浏览器本地存储保存一件事：你测完的结果数字，方便下次打开不用重测。答案不保存，也不上传。页面仅可能因字体等第三方资源产生必要的网络请求。"],["如何管理","你可以在浏览器设置中清除或阻止 Cookie，这不会影响测试的正常使用。"]]],
 ["联系我们",[["联系方式","邮箱：support@numanumber.com。"],["反馈","报告内容、付费、退款或隐私相关问题，都可以通过邮箱联系我们，我们会尽快回复。"]]]
 ]},
@@ -2221,8 +2222,8 @@ function makeCardCanvas(){
   var serif='"Cormorant Garamond","Noto Serif SC","Songti SC","STSong",Georgia,serif';
   var display='"Marcellus","Noto Serif SC","Songti SC","STSong",Georgia,serif';
   var sans='"Source Sans 3","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif';
-  var ivory="#fcf8f0",ink="#2c2026",muted="#77656c",gold="#a9823f",goldLt="#ddbe85",rose="#8f4256";
-  var dimColors=["#b15c6d","#5f8266","#a9823f","#8a6aa8"];
+  var ivory="#342b45",ink="#342b45",muted="#7a7290",gold="#b08d4f",goldLt="#b08d4f",rose="#7a5bb5";
+  var dimColors=["#9a7bc8","#6f9a8a","#b08d4f","#7d6fc4"];
   function spaced(str){return str.split("").join("\u2009\u2009");}
   function fit(text,weight,size,family,maxW){
     x.font=weight+" "+size+"px "+family;
@@ -2231,15 +2232,15 @@ function makeCardCanvas(){
   }
 
   /* Ivory sheet under everything. */
-  x.fillStyle="#faf7f2";x.fillRect(0,0,W,H);
+  var bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,"#f8f5fe");bg.addColorStop(.45,"#ede6fb");bg.addColorStop(.78,"#e3d9f8");bg.addColorStop(1,"#f6efe0");x.fillStyle=bg;x.fillRect(0,0,W,H);
 
   /* Hero: the Roman arch at night, full bleed, darkened toward the base
      so the number sits on deep plum. Falls back to a plum field with a
      crescent if the artwork has not loaded yet. */
   var hg=x.createLinearGradient(0,0,0,heroH);
-  hg.addColorStop(0,"#241026");hg.addColorStop(.55,"#3d1a34");hg.addColorStop(1,"#55263e");
+  hg.addColorStop(0,"rgba(255,255,255,.55)");hg.addColorStop(.55,"rgba(255,255,255,.18)");hg.addColorStop(1,"rgba(255,255,255,0)");
   x.fillStyle=hg;x.fillRect(0,0,W,heroH);
-  if(posterArt&&posterArt.complete&&posterArt.naturalWidth>0){
+  if(false){
     var iw=posterArt.naturalWidth,ih=posterArt.naturalHeight;
     var sw=iw*0.67,sx=iw*0.164,sh=sw*heroH/W,sy=ih*0.163;
     if(sy+sh>ih)sy=ih-sh;
@@ -2249,12 +2250,17 @@ function makeCardCanvas(){
     for(var i=0;i<70;i++){var px=(i*173)%W,py=(i*97)%(heroH-160)+30;
       x.beginPath();x.arc(px,py,i%5===0?2.4:1.4,0,7);x.fill();}
     x.fillStyle=goldLt;x.beginPath();x.arc(W-250,215,52,0,7);x.fill();
-    x.fillStyle="#2e1530";x.beginPath();x.arc(W-222,198,46,0,7);x.fill();
+    x.fillStyle="#e9e1f9";x.beginPath();x.arc(W-222,198,46,0,7);x.fill();
   }
   var ov=x.createLinearGradient(0,0,0,heroH);
-  ov.addColorStop(0,"rgba(24,10,26,.52)");ov.addColorStop(.34,"rgba(24,10,26,.14)");
-  ov.addColorStop(.72,"rgba(24,10,26,.55)");ov.addColorStop(1,"rgba(24,10,26,.9)");
+  ov.addColorStop(0,"rgba(255,255,255,.25)");ov.addColorStop(.34,"rgba(255,255,255,0)");
+  ov.addColorStop(.72,"rgba(255,255,255,0)");ov.addColorStop(1,"rgba(255,255,255,0)");
   x.fillStyle=ov;x.fillRect(0,0,W,heroH);
+  x.strokeStyle="rgba(176,141,79,.85)";x.lineWidth=2.5;
+  x.beginPath();x.arc(W/2,430,330,Math.PI,0);x.lineTo(W/2+330,790);x.moveTo(W/2-330,430);x.lineTo(W/2-330,790);x.stroke();
+  x.strokeStyle="rgba(255,255,255,.75)";x.lineWidth=1.5;
+  x.beginPath();x.arc(W/2,430,306,Math.PI,0);x.lineTo(W/2+306,790);x.moveTo(W/2-306,430);x.lineTo(W/2-306,790);x.stroke();
+  x.fillStyle="rgba(255,255,255,.38)";roundRect(x,120,210,W-240,580,36);x.fill();
 
   /* Wordmark, sample tag, eyebrow, number, family. */
   x.textAlign="left";x.fillStyle=ivory;x.font="400 34px "+display;
@@ -2280,7 +2286,7 @@ function makeCardCanvas(){
 
   fit(r.family,"700",54,serif,W-220);
   x.fillText(r.family,W/2,680);
-  x.fillStyle="rgba(252,248,240,.78)";
+  x.fillStyle="rgba(52,43,69,.62)";
   fit(spaced(r.familyEn.toUpperCase()),"600",24,sans,W-260);
   x.fillText(spaced(r.familyEn.toUpperCase()),W/2,736);
 
@@ -2306,12 +2312,12 @@ function makeCardCanvas(){
     x.fillStyle=ink;
     fit(t.dims[d],"700",30,sans,150);
     x.fillText(t.dims[d],M+2,y+138);
-    x.fillStyle="#463840";x.font="400 "+vSize+"px "+sans;
+    x.fillStyle="#4a4062";x.font="400 "+vSize+"px "+sans;
     var lines=blocks[d],startY=y+(rowH-14)/2-((lines.length-1)*lineH)/2+vSize*0.36;
     lines.forEach(function(line,i){x.fillText(line,262,startY+i*lineH);});
     x.textAlign="right";x.fillStyle=dimColors[d];x.font="400 62px "+display;
     x.fillText(hideWealth&&d===2?"••%":r.pcts[d]+"%",W-M,y+104);
-    x.fillStyle="#e9dacb";roundRect(x,M,y+rowH-3,W-M*2,3,1.5);x.fill();
+    x.fillStyle="rgba(122,91,181,.18)";roundRect(x,M,y+rowH-3,W-M*2,3,1.5);x.fill();
     if(!(hideWealth&&d===2)){x.fillStyle=dimColors[d];roundRect(x,M,y+rowH-3,Math.max(10,(W-M*2)*r.pcts[d]/100),3,1.5);x.fill();}
   });
 

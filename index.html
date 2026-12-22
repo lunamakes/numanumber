@@ -652,6 +652,17 @@
   }
 
 .card,.plate,[class*=card]{backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2)} body{background:linear-gradient(165deg,#f7f3fd 0%,#ece4fa 42%,#e2d8f7 72%,#f3ecdf 115%) fixed!important}
+
+/* 100 premium: floating glass plate, grand type, air */
+.hero{gap:84px;padding:84px 0 56px}
+.hero-copy h1,#t-title{font-size:clamp(54px,6.2vw,84px)!important;line-height:1.08!important;letter-spacing:.01em}
+.hero-copy .sub,#t-sub{font-size:20px;line-height:1.9;margin-top:28px}
+.unique-line{margin:34px 0 6px;padding:22px 26px;border-radius:22px;background:rgba(255,255,255,.58);border:1px solid rgba(176,141,79,.38);box-shadow:0 24px 60px rgba(122,91,181,.14),inset 0 1px 0 rgba(255,255,255,.9);backdrop-filter:blur(20px) saturate(1.25);font-family:var(--serif);font-size:23px;line-height:1.65;color:#342b45}
+.unique-line b{color:#7a5bb5}
+.plate{transform:translateY(-8px);background:linear-gradient(155deg,rgba(255,255,255,.78),rgba(233,225,249,.55) 55%,rgba(246,239,224,.62))!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 50px 110px rgba(95,70,150,.28),0 18px 38px rgba(176,141,79,.18),inset 0 1px 0 #fff,inset 0 -30px 60px rgba(255,255,255,.35)!important;backdrop-filter:blur(24px) saturate(1.3)}
+.plate::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.55),transparent 38%,transparent 70%,rgba(255,255,255,.28));pointer-events:none;z-index:3}
+section{margin-top:28px}
+@media(max-width:900px){.hero{padding:52px 0 36px;gap:52px}.unique-line{font-size:20px}}
 </style>
 </head>
 <body>
@@ -670,7 +681,7 @@
         <div class="hero-index">✦ I — IV</div>
         <div class="brand">
           <h1 id="t-title"></h1>
-          <p class="sub" id="t-sub"></p>
+          <p class="sub" id="t-sub"></p><div class="unique-line" id="unique-line"></div>
         </div>
         <div class="meta"><span id="meta-0"></span><span id="meta-1"></span><span id="meta-2"></span></div>
         <div class="hero-actions">
@@ -1364,7 +1375,7 @@ function applyLang(){
   document.title="NUMA · "+ui[8];
   $("lang-label").textContent=ui[29];
   $("lang-sel").value=lang;
-  $("t-title").textContent=ui[0]; $("t-sub").textContent=ui[1];
+  $("t-title").textContent=ui[0]; $("t-sub").textContent=ui[1]; var ul=$("unique-line"); if(ul)ul.innerHTML=isZh()?"每个人都有属于自己的四位人格号码<br><b>10,000 种组合，你的号码只属于你。</b>":"Everyone has a four-digit personality number of their own.<br><b>10,000 combinations — your number is yours alone.</b>";
   for(var d=0;d<4;d++)$("slot-"+d).textContent=t.dims[d];
   $("pv-yes").textContent=ui[3]+" YES"; $("pv-mid").textContent=ui[4]; $("pv-no").textContent=ui[5]+" NO";
   $("meta-0").textContent=ui[22]; $("meta-1").textContent=ui[23]; $("meta-2").textContent=ui[24];
@@ -2288,7 +2299,7 @@ function makeCardCanvas(){
   x.fillText(r.family,W/2,680);
   x.fillStyle="rgba(52,43,69,.62)";
   fit(spaced(r.familyEn.toUpperCase()),"600",24,sans,W-260);
-  x.fillText(spaced(r.familyEn.toUpperCase()),W/2,736);
+  x.fillText(spaced(r.familyEn.toUpperCase()),W/2,730);x.fillStyle=gold;fit(isZh()?"你的号码只属于你":"Your number is yours alone","700",34,serif,W-260);x.fillText(isZh()?"✦ 你的号码只属于你 ✦":"✦ Your number is yours alone ✦",W/2,778);
 
   /* Four dimensions: digit, name, one-line reading, percentage, and a
      hairline that fills to the percentage. One row per digit. */

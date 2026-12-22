@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>NUMA 人格号码测试</title>
@@ -30,7 +30,8 @@
     --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans",sans-serif;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;background:#faf5ee;color-scheme:light}
+  html{-webkit-text-size-adjust:100%;background:#faf5ee;color-scheme:light;touch-action:manipulation}
+  body,button,select,a{touch-action:manipulation}
   body{
     margin:0; font-family:var(--sans); color:var(--ink);
     background:

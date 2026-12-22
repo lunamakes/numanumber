@@ -864,6 +864,46 @@ img,canvas,video{max-width:100%}
   .sharebar .share-btn{font-size:14.5px}
   .report-toc{grid-template-columns:repeat(2,1fr)}
 }
+
+/* Glass premium adopted mockup */
+:root{--bg:#fbf9ff;--card:rgba(255,255,255,.58);--ink:#2b2440;--muted:#8a82a0;--line:rgba(176,141,79,.28);--line-soft:rgba(138,111,192,.14);--gold:#b08d4f;--gold-2:#d8bc82;--shadow:0 40px 90px rgba(109,79,168,.16)}
+html{background:#fbf9ff}
+body{background:linear-gradient(180deg,#fdfcff 0%,#f4efff 42%,#efe7fb 72%,#f8f1e3 100%)}
+body::before{opacity:.18}
+.wrap{max-width:1180px}
+.topbar{padding:28px 0 10px}
+.wordmark{font-size:22px;letter-spacing:.5em}
+.hero{gap:84px;padding:64px 0 48px}
+.brand h1{font-size:clamp(56px,7vw,96px);line-height:1.04;letter-spacing:-.01em;font-weight:600}
+.brand .sub{font-size:18px;line-height:1.85;color:#6f6785}
+.cta{background:linear-gradient(120deg,#6d4fa8,#8a6fc0);box-shadow:0 22px 46px rgba(109,79,168,.28);letter-spacing:.14em}
+.plate{background:linear-gradient(160deg,rgba(255,255,255,.72),rgba(233,225,249,.42) 55%,rgba(246,236,215,.5));backdrop-filter:blur(24px) saturate(1.25);-webkit-backdrop-filter:blur(24px) saturate(1.25);border:1px solid rgba(255,255,255,.85);box-shadow:0 44px 100px rgba(109,79,168,.20),inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 60px rgba(255,255,255,.35)}
+.plate::before{border-color:rgba(176,141,79,.55)}
+.digits-preview .slot{background:rgba(255,255,255,.48)!important;backdrop-filter:blur(12px);border-color:rgba(255,255,255,.75)}
+.meta,.legend,.unique-line{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(255,255,255,.55)}
+@media(max-width:640px){.hero{padding:28px 0 30px;gap:36px}.brand h1{font-size:clamp(52px,15vw,68px)}.brand .sub{font-size:16.5px}.plate{padding:40px 22px 28px;border-radius:150px 150px 28px 28px}.cta{width:100%;min-height:64px}}
+
+/* GPT定版 2026-12-21 */
+body{background:radial-gradient(900px 600px at 85% 0%,#e5ddf1,transparent),radial-gradient(800px 700px at 0% 35%,#e9def7,transparent),linear-gradient(180deg,#f8f5f0,#f3edfa 45%,#e5ddf1);color:#302639}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.65) 45%,transparent 60%),linear-gradient(65deg,transparent 55%,rgba(200,176,223,.35) 75%,transparent);z-index:0}
+.wrap{position:relative;z-index:1;padding-bottom:110px}
+.topbar .wordmark{letter-spacing:.28em;font-family:Georgia,serif;color:#302639}
+.topbar .wordmark:before{content:"N";display:inline-grid;place-items:center;width:38px;height:38px;border:1.5px solid #c7a575;color:#c7a575;margin-right:12px;letter-spacing:0}
+.hero{text-align:center}
+#t-title{font-family:"Songti SC",Georgia,serif;color:#302639;line-height:1.15}
+#t-title .gold{color:#b98a45}
+.cta{background:linear-gradient(90deg,#7b5aa6,#a982c4 55%,#c7a575)!important;border:1px solid #e8d5ae!important;color:#fff!important;box-shadow:0 18px 40px rgba(123,90,166,.35)}
+.plate{background:rgba(255,255,255,.45)!important;backdrop-filter:blur(24px);border:1px solid rgba(199,165,117,.65)!important;border-radius:36px!important;box-shadow:0 30px 80px rgba(109,79,168,.22),inset 0 1px 0 #fff}
+.plate .hero-img{opacity:.28}
+.digits-preview .slot b{color:#b98a45;font-family:Georgia,serif}
+.trust-row,.feature-cards{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px auto;max-width:900px}
+.trust-row span{font-weight:700;color:#5b4a73}
+.feature-cards div{flex:1;min-width:150px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px);border:1px solid rgba(199,165,117,.45);border-radius:24px;padding:22px;text-align:left;box-shadow:0 16px 40px rgba(109,79,168,.12)}
+.feature-cards b{font-size:20px}.feature-cards p{color:#6d5d85;margin:6px 0 0}
+.bottom-nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:50;display:flex;justify-content:space-around;background:rgba(248,245,240,.88);backdrop-filter:blur(22px);border:1px solid rgba(199,165,117,.5);border-radius:28px;padding:12px;box-shadow:0 20px 50px rgba(48,38,57,.18)}
+.bottom-nav button{border:0;background:none;font:inherit;font-weight:700;color:#5b4a73;min-height:48px;padding:0 14px}
+.bottom-nav button:first-child{color:#6d4fa8;border-bottom:2px solid #c7a575}
+@media(max-width:640px){.feature-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.feature-cards div{min-width:0;padding:14px 10px}.feature-cards b{font-size:16px}.feature-cards p{font-size:12px}.trust-row{font-size:13px;gap:6px}}
 </style>
 </head>
 <body>
@@ -915,7 +955,8 @@ img,canvas,video{max-width:100%}
       </div>
     </div>
 
-    <section class="six reveal" id="six-section">
+    <div class="trust-row"><span>⚡ 3分钟完成</span><span>🛡 无需注册</span><span>📊 立即获取报告</span></div><div class="feature-cards"><div><b>📖 60道题</b><p>精准分析</p></div><div><b>▦ 深度报告</b><p>性格·优势·建议</p></div><div><b>◎ 成长指南</b><p>关系·事业·财富</p></div></div>
+<section class="six reveal" id="six-section">
       <div class="section-head"><h2 id="six-title"></h2><p id="six-sub"></p></div>
       <div class="six-grid" id="six-grid"></div>
       <p class="six-price" id="six-price"></p>
@@ -2777,5 +2818,7 @@ initHeroDigits();
   }catch(e){}
 })();
 </script>
+<nav class="bottom-nav"><button onclick="window.scrollTo({top:0,behavior:'smooth'})">⌂ 首页</button><button onclick="document.getElementById('btn-start').click()">▦ 测评</button><button onclick="document.getElementById('six-section').scrollIntoView({behavior:'smooth'})">📖 解读</button><button onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">◯ 我的</button></nav>
+<script>setInterval(function(){var t=document.getElementById('t-title');if(t&&t.textContent.includes('等你')&&!t.querySelector('.gold'))t.innerHTML=t.textContent.replace('等你','<span class="gold">等你</span>');var d=['6','8','2','7'],l=['♥ 关系 6','🍃 健康 8','🪙 财富 2','☀ 快乐 7'];document.querySelectorAll('.digits-preview .slot').forEach(function(e,i){var b=e.querySelector('b'),sp=e.querySelector('span');if(b)b.textContent=d[i];if(sp)sp.textContent=l[i]});},800);</script>
 </body>
 </html>

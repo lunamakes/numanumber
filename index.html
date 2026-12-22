@@ -3100,26 +3100,28 @@ function feedback(key){
  }
  form.append(group)
  }
- form.append(el("small",null,"NUMA · 15–30 s"),el("h3",null,text(18)))
  radio("rating",text(4),[1,2,3,4,5].map(x=>[x,x]))
- for(const [field,i] of [["match",5],["miss",6]]){
- const l=el("label",null,text(i)),input=el("textarea");input.name=field;input.maxLength=400;input.rows=2;l.append(input);form.append(l)
- }
  radio("recommend",text(7),[["yes",L().ui[3]],["no",L().ui[5]]])
- radio("price",text(8),[["0","$0"],["499","$4.99"],["999","$9.99"],["other",text(9)]])
- const price=el("input");price.type="number";price.min="0";price.max="10000";price.step="0.01";price.placeholder="USD";price.hidden=true
- form.onchange=()=>{price.required=form.elements.price.value==="other";price.hidden=!price.required}
- const follow=el("input"),label=el("label")
- follow.type="checkbox";label.append(follow," "+text(10))
+ radio("price",text(8),[["0","$0"],["499","$4.99"],["999","$9.99"]])
  const send=el("button","cta",text(11));send.type="submit"
- form.append(price,label,send)
+ form.append(send)
  form.onsubmit=e=>{
  e.preventDefault()
  const v=Object.fromEntries(new FormData(form))
- const feedback={rating:+v.rating,match:v.match,miss:v.miss,recommend:v.recommend==="yes",cents:v.price==="other"?Math.round(price.valueAsNumber*100):+v.price,follow:follow.checked}
+ const feedback={rating:+v.rating,match:"",miss:"",recommend:v.recommend==="yes",cents:+v.price,follow:false}
  guard(send,async()=>{
  let p
- try{p=await api("claim",key,{feedback})}catch(e){if(e.message==="expired"){remember(view.p.campaign,null);clear();home();refresh()}throw e}
+ try{
+ const claim=()=>api("claim",key,{feedback})
+ try{p=await claim()}catch(err){
+ if(err.message!=="read")throw err
+ send.textContent="…"
+ await new Promise(resolve=>setTimeout(resolve,8100))
+ if(view?.key!==key)return
+ send.textContent=text(11)
+ p=await claim()
+ }
+ }catch(e){if(e.message==="expired"){remember(view.p.campaign,null);clear();home();refresh()}throw e}
  if(view?.key===key){display(key,p);first.scrollIntoView({block:"start"})}
  refresh()
  })

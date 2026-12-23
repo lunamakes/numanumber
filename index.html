@@ -3159,5 +3159,24 @@ initReveal();
 </script>
 
 
+
+<script>
+/* Creator affiliate ref tracking: ?ref=name -> stored, passed to Stripe as client_reference_id */
+(function(){
+  try{
+    var ref=new URLSearchParams(location.search).get("ref");
+    if(ref){ref=ref.replace(/[^A-Za-z0-9_-]/g,"").slice(0,40);if(ref)localStorage.setItem("numa_ref",ref);}
+    var saved=localStorage.getItem("numa_ref");
+    if(!saved)return;
+    function tag(){
+      document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(a){
+        try{var u=new URL(a.href);u.searchParams.set("client_reference_id",saved);a.href=u.toString();}catch(e){}
+      });
+    }
+    tag();new MutationObserver(tag).observe(document.body,{childList:true,subtree:true});
+    if(window.gtag)gtag("event","affiliate_ref",{ref:saved});
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
